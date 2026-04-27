@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_ref" in
+    refs/heads/main)
+      printf '%s\n' "Direct pushes to main are blocked. Merge through a task branch instead." >&2
+      exit 1
+      ;;
+  esac
+done
+
+exit 0
